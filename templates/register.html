@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Registro{% endblock %}
+{% block heading %}Registrar nuevo usuario{% endblock %}
+{% block content %}
+<div class="grid-2">
+  <section class="panel">
+    <h2>Datos</h2>
+    <form id="registerForm" class="stack">
+      <label>Nombre completo<input type="text" name="full_name" required></label>
+      <label>Matrícula / ID<input type="text" name="id_number" required></label>
+      <label>Nivel de acceso
+        <select name="access_level">
+          <option value="permitido">Permitido</option>
+          <option value="denegado">Denegado</option>
+        </select>
+      </label>
+      <div class="capture-actions">
+        <button type="button" class="btn" id="startCam">Encender cámara</button>
+        <button type="button" class="btn" id="snap">Capturar foto</button>
+        <label class="btn file-btn">Subir foto<input type="file" id="fileInput" accept="image/*" hidden></label>
+      </div>
+      <button type="submit" class="btn primary" id="saveBtn" disabled>Guardar registro</button>
+    </form>
+    <div id="msg" class="alert hidden"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Vista previa</h2>
+    <div class="camera-box">
+      <video id="video" autoplay playsinline></video>
+      <img id="preview" class="hidden" alt="Vista previa">
+      <canvas id="canvas" class="hidden"></canvas>
+    </div>
+    <p class="muted">Captura un rostro claro, de frente y con buena luz.</p>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/register.js"></script>{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Usuarios{% endblock %}
+{% block heading %}Usuarios registrados{% endblock %}
+{% block content %}
+<section class="panel">
+  <table class="table">
+    <thead><tr><th>ID</th><th>Nombre</th><th>Matrícula</th><th>Acceso</th><th>Registrado</th><th></th></tr></thead>
+    <tbody>
+    {% for u in users %}
+      <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.full_name }}</td>
+        <td>{{ u.id_number }}</td>
+        <td><span class="badge {{ 'granted' if u.access_level == 'permitido' else 'denied' }}">{{ u.access_level }}</span></td>
+        <td>{{ u.registered_at.strftime('%Y-%m-%d') if u.registered_at else '-' }}</td>
+        <td><button class="btn danger small" onclick="deleteUser({{ u.id }}, '{{ u.full_name|e }}')">Eliminar</button></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="muted">Aún no hay usuarios registrados.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/users.js"></script>{% endblock %}

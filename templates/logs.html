@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Bitácora{% endblock %}
+{% block heading %}Bitácora de accesos{% endblock %}
+{% block content %}
+<section class="panel">
+  <table class="table">
+    <thead><tr><th>Fecha y hora</th><th>Persona</th><th>Matrícula</th><th>Resultado</th><th>Confianza</th></tr></thead>
+    <tbody>
+    {% for r in records %}
+      <tr>
+        <td>{{ r.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+        <td>{{ r.full_name }}</td>
+        <td>{{ r.id_number or '-' }}</td>
+        <td><span class="badge {{ r.result }}">{{ r.result }}</span></td>
+        <td>{{ '%.1f%%'|format(r.confidence) if r.confidence is not none else '-' }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5" class="muted">Sin eventos registrados.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

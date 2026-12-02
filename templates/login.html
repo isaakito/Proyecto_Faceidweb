@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Iniciar sesión{% endblock %}
+{% block auth %}
+<div class="auth-card">
+  <div class="brand big"><span class="dot"></span>FaceID<span class="accent">Web</span></div>
+  <p class="muted">Sistema de reconocimiento facial</p>
+  {% if error %}<div class="alert error">{{ error }}</div>{% endif %}
+  <form method="post" action="/login" class="stack">
+    <label>Usuario<input type="text" name="username" required autofocus></label>
+    <label>Contraseña<input type="password" name="password" required></label>
+    <button class="btn primary" type="submit">Entrar</button>
+  </form>
+  <p class="hint">Acceso por defecto: admin / admin123</p>
+</div>
+{% endblock %}

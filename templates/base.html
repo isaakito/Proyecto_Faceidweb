@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}FaceID{% endblock %} · FaceID Web</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body class="{% if not admin %}auth-body{% endif %}">
+{% if admin %}
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><span class="dot"></span>FaceID<span class="accent">Web</span></div>
+    <nav>
+      <a href="/" class="{{ 'active' if request.url.path == '/' else '' }}">Panel</a>
+      <a href="/recognize" class="{{ 'active' if request.url.path == '/recognize' else '' }}">Reconocimiento</a>
+      <a href="/register" class="{{ 'active' if request.url.path == '/register' else '' }}">Registro</a>
+      <a href="/users" class="{{ 'active' if request.url.path == '/users' else '' }}">Usuarios</a>
+      <a href="/attendance" class="{{ 'active' if request.url.path == '/attendance' else '' }}">Asistencia</a>
+      <a href="/schedules" class="{{ 'active' if request.url.path == '/schedules' else '' }}">Horarios</a>
+      <a href="/logs" class="{{ 'active' if request.url.path == '/logs' else '' }}">Bitácora</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="provider">Motor IA: <b>{{ provider }}</b></div>
+      <a class="logout" href="/logout">Cerrar sesión</a>
+    </div>
+  </aside>
+  <main class="content">
+    <header class="topbar">
+      <h1>{% block heading %}{% endblock %}</h1>
+      <div class="user">{{ admin.username }}</div>
+    </header>
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% else %}
+  {% block auth %}{% endblock %}
+{% endif %}
+{% block scripts %}{% endblock %}
+</body>
+</html>

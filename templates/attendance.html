@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Asistencia{% endblock %}
+{% block heading %}Registros de asistencia{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="panel-head">
+    <h2>Últimos registros</h2>
+    <a class="btn" href="/reports/attendance.pdf">Descargar PDF</a>
+  </div>
+  <table class="table">
+    <thead><tr><th>Fecha</th><th>Hora</th><th>Alumno</th><th>Matrícula</th><th>Materia</th><th>Estado</th></tr></thead>
+    <tbody>
+    {% for r in records %}
+      <tr>
+        <td>{{ r.date }}</td>
+        <td>{{ r.check_in.strftime('%H:%M') if r.check_in else '-' }}</td>
+        <td>{{ r.full_name }}</td>
+        <td>{{ r.id_number }}</td>
+        <td>{{ r.subject }}</td>
+        <td><span class="badge {{ r.status }}">{{ r.status }}</span></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="muted">Sin registros de asistencia.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Reconocimiento{% endblock %}
+{% block heading %}Reconocimiento en vivo{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="capture-actions">
+    <button type="button" class="btn primary" id="startCam">Iniciar cámara</button>
+    <button type="button" class="btn" id="stopCam" disabled>Detener</button>
+    <span id="status" class="muted">Cámara apagada</span>
+  </div>
+  <div class="camera-box big">
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="overlay"></canvas>
+  </div>
+  <p class="muted">Verde: acceso permitido · Rojo: denegado · Amarillo: no registrado</p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/recognize.js"></script>{% endblock %}

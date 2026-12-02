@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Panel{% endblock %}
+{% block heading %}Panel de control{% endblock %}
+{% block content %}
+<div class="cards">
+  <div class="card"><div class="card-num">{{ users }}</div><div class="card-label">Usuarios registrados</div></div>
+  <div class="card"><div class="card-num">{{ logs }}</div><div class="card-label">Eventos de acceso</div></div>
+  <div class="card"><div class="card-num">{{ attendance_today }}</div><div class="card-label">Asistencias hoy</div></div>
+  <div class="card"><div class="card-num small">{{ provider }}</div><div class="card-label">Motor de IA</div></div>
+</div>
+
+<section class="panel">
+  <h2>Actividad reciente</h2>
+  <table class="table">
+    <thead><tr><th>Hora</th><th>Persona</th><th>Resultado</th><th>Confianza</th></tr></thead>
+    <tbody>
+    {% for r in recent %}
+      <tr>
+        <td>{{ r.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+        <td>{{ r.name }}</td>
+        <td><span class="badge {{ r.result }}">{{ r.result }}</span></td>
+        <td>{{ '%.1f%%'|format(r.confidence) if r.confidence is not none else '-' }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4" class="muted">Sin actividad registrada.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

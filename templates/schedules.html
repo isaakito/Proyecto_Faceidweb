@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Horarios{% endblock %}
+{% block heading %}Horarios y materias{% endblock %}
+{% block content %}
+<div class="grid-2">
+  <section class="panel">
+    <h2>Nuevo horario</h2>
+    <form id="scheduleForm" class="stack">
+      <label>Materia<input name="subject_name" required></label>
+      <label>Código<input name="subject_code" required></label>
+      <label>Docente<input name="teacher_name" required></label>
+      <label>Día
+        <select name="day_of_week">
+          <option value="0">Lunes</option>
+          <option value="1">Martes</option>
+          <option value="2">Miércoles</option>
+          <option value="3">Jueves</option>
+          <option value="4">Viernes</option>
+          <option value="5">Sábado</option>
+          <option value="6">Domingo</option>
+        </select>
+      </label>
+      <div class="row">
+        <label>Inicio<input type="time" name="start_time" required></label>
+        <label>Fin<input type="time" name="end_time" required></label>
+      </div>
+      <label>Salón<input name="room_name" required></label>
+      <button class="btn primary" type="submit">Agregar horario</button>
+    </form>
+    <div id="msg" class="alert hidden"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Horarios activos</h2>
+    <table class="table">
+      <thead><tr><th>Materia</th><th>Día</th><th>Horario</th><th>Salón</th><th></th></tr></thead>
+      <tbody>
+      {% for s in schedules %}
+        <tr>
+          <td>{{ s.subject_name }}<br><small class="muted">{{ s.subject_code }} · {{ s.teacher_name }}</small></td>
+          <td>{{ ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'][s.day_of_week] }}</td>
+          <td>{{ s.start_time.strftime('%H:%M') }} - {{ s.end_time.strftime('%H:%M') }}</td>
+          <td>{{ s.room_name }}</td>
+          <td><button class="btn danger small" onclick="deleteSchedule({{ s.id }})">Quitar</button></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5" class="muted">Sin horarios registrados.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/schedules.js"></script>{% endblock %}
