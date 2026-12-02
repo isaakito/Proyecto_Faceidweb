@@ -94,17 +94,24 @@ class FaceDetector:
             # ctx_id=0 indica la primera GPU disponible
             app.prepare(ctx_id=0, det_size=self._det_size)
 
-            # Verificación en tiempo de ejecución: Asegurarse de que ONNX realmente mapeó
-            # las operaciones tensoriales a CUDA y no lo ignoró silenciosamente.
-            import onnxruntime as ort
-            available_providers = ort.get_available_providers()
-            if "CUDAExecutionProvider" in available_providers:
+            # Verificación real: revisar qué proveedor quedó asignado a cada sesión de ONNX.
+            # (get_available_providers() solo indica qué está instalado, no qué se está usando).
+            providers = set()
+            for model in getattr(app, "models", {}).values():
+                session = getattr(model, "session", None)
+                if session is not None:
+                    try:
+                        providers.update(session.get_providers())
+                    except Exception:
+                        pass
+
+            if "CUDAExecutionProvider" in providers:
                 self._app = app
                 self._provider_name = "GPU (CUDA)"
-                log.info("✓ Éxito: InsightFace mapeado a hardware acelerado GPU (CUDA)")
+                log.info("✓ Éxito: InsightFace ejecutándose en GPU (CUDA)")
                 return
-            else:
-                log.warning("CUDAExecutionProvider omitido por ONNX (Falta cuDNN o driver obsoleto). Activando fallback a CPU...")
+
+            log.warning("CUDA no quedó activo (falta cuDNN/driver). Activando fallback a CPU...")
 
         except Exception as error_gpu:
             log.warning(f"Error crítico al comunicarse con la GPU: {error_gpu}")

@@ -2,11 +2,11 @@
 {% block title %}Panel{% endblock %}
 {% block heading %}Panel de control{% endblock %}
 {% block content %}
-<div class="cards">
-  <div class="card"><div class="card-num">{{ users }}</div><div class="card-label">Usuarios registrados</div></div>
-  <div class="card"><div class="card-num">{{ logs }}</div><div class="card-label">Eventos de acceso</div></div>
-  <div class="card"><div class="card-num">{{ attendance_today }}</div><div class="card-label">Asistencias hoy</div></div>
-  <div class="card"><div class="card-num small">{{ provider }}</div><div class="card-label">Motor de IA</div></div>
+<div class="figures">
+  <div class="figure"><div class="num">{{ users }}</div><div class="label">Usuarios registrados</div></div>
+  <div class="figure"><div class="num">{{ logs }}</div><div class="label">Eventos de acceso</div></div>
+  <div class="figure"><div class="num">{{ attendance_today }}</div><div class="label">Asistencias hoy</div></div>
+  <div class="figure"><div class="num small">{{ provider }}</div><div class="label">Motor de IA</div></div>
 </div>
 
 <section class="panel">
