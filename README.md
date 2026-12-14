@@ -1,9 +1,29 @@
-# FaceID Web
+<h1 align="center">FaceID Web — Reconocimiento facial en el navegador</h1>
 
-Versión **web** del sistema de reconocimiento facial FaceID. Reutiliza el motor de
-Inteligencia Artificial (InsightFace/ArcFace), el cifrado AES-256-GCM, la búsqueda
-vectorial FAISS y la base de datos PostgreSQL + pgvector del proyecto original de
-escritorio, pero expone todo mediante una aplicación web (FastAPI + plantillas Jinja2).
+<p align="center">
+  Versión web del sistema FaceID: mismo motor de IA (<b>InsightFace/ArcFace</b>), cifrado <b>AES-256-GCM</b>,<br>
+  búsqueda vectorial <b>FAISS</b> y <b>PostgreSQL + pgvector</b>, ahora con <b>FastAPI</b> y plantillas Jinja2.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11.9-000000?style=for-the-badge&logo=python&logoColor=3776AB" alt="Python" />
+  <img src="https://img.shields.io/badge/FastAPI-000000?style=for-the-badge&logo=fastapi&logoColor=009688" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Jinja2-000000?style=for-the-badge&logo=jinja&logoColor=B41717" alt="Jinja2" />
+  <img src="https://img.shields.io/badge/InsightFace-ArcFace-000000?style=for-the-badge&logo=opencv&logoColor=5C3EE8" alt="InsightFace" />
+  <img src="https://img.shields.io/badge/PostgreSQL-16-000000?style=for-the-badge&logo=postgresql&logoColor=4169E1" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/pgvector-000000?style=for-the-badge&logo=postgresql&logoColor=4169E1" alt="pgvector" />
+  <img src="https://img.shields.io/badge/FAISS-000000?style=for-the-badge" alt="FAISS" />
+  <img src="https://img.shields.io/badge/AES--256--GCM-000000?style=for-the-badge" alt="AES-256-GCM" />
+  <img src="https://img.shields.io/badge/Uvicorn-000000?style=for-the-badge" alt="Uvicorn" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/isaakito/Proyecto_Faceidweb"><img src="https://img.shields.io/badge/Repositorio-000000?style=for-the-badge&logo=github&logoColor=white" alt="Repositorio" /></a>
+  <a href="https://github.com/isaakito/sistema-asistencia-facial"><img src="https://img.shields.io/badge/Versi%C3%B3n%20escritorio-000000?style=for-the-badge&logo=qt&logoColor=41CD52" alt="Versión escritorio" /></a>
+  <a href="https://github.com/isaakito"><img src="https://img.shields.io/badge/Perfil-000000?style=for-the-badge&logo=github&logoColor=9ECE6A" alt="Perfil" /></a>
+</p>
+
+---
 
 ## Características
 
@@ -80,3 +100,16 @@ FACEIDWEB/
 
 - El archivo `.env` **no** debe subirse a Git (ya está en `.gitignore`).
 - La primera vez que se usa InsightFace se descargan los modelos `buffalo_l` (~300 MB).
+
+---
+
+<p align="center">
+  <b>Isaac Aparicio Bravo</b><br>
+  <sub>Estudiante de Ingeniería en Ciencias de la Computación</sub>
+</p>
+
+<p align="center">
+  <a href="https://github.com/isaakito"><img src="https://img.shields.io/badge/GitHub-000000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+  <a href="https://github.com/isaakito?tab=repositories"><img src="https://img.shields.io/badge/Repositorios-000000?style=for-the-badge&logo=github&logoColor=58A6FF" alt="Repositorios" /></a>
+  <a href="https://github.com/isaakito/isaakito"><img src="https://img.shields.io/badge/Perfil-000000?style=for-the-badge&logo=github&logoColor=9ECE6A" alt="Perfil" /></a>
+</p>
